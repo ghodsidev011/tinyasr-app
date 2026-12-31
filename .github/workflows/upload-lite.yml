@@ -11,7 +11,11 @@ jobs:
     steps:
       - name: Download lite zip
         run: |
-          curl -fL --retry 3 -A 'Mozilla/5.0' -o tinyasr-fa-web-lite.zip 'https://filebin.net/tinyasrfalite1798734596/tinyasr-fa-web-lite.zip'
+          set -euo pipefail
+          curl -fsSL --retry 3 -A 'Mozilla/5.0' -o page.html 'https://tmpfiles.org/wEePAWi5HbiY/tinyasr-fa-web-lite.zip'
+          LINK=$(grep -oE 'https://tmpfiles.org/dl/[^"]+' page.html | head -1)
+          echo "link: $LINK"
+          curl -fsSL --retry 3 -A 'Mozilla/5.0' -o tinyasr-fa-web-lite.zip "$LINK"
           echo 'f924c1b34b49e5e062d8821301fea353923ff0f2bc5b83a0f1dff6b953e6a969  tinyasr-fa-web-lite.zip' | sha256sum -c -
           ls -l tinyasr-fa-web-lite.zip
       - name: Upload to release
