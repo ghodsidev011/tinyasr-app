@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Download zip
+      - name: Download zip from staging mirror
         run: |
           curl -fL --retry 5 --retry-delay 10 -o tinyasr-fa-web.zip "https://filebin.net/tinyasrfaweb1798732287/tinyasr-fa-web.zip"
           echo "baee83478abd1ed5ad6fce79419c4d18dd379c5b5c5847e6ecde39c527a4f026  tinyasr-fa-web.zip" | sha256sum -c -
