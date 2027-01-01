@@ -14,7 +14,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          curl -sSL --retry 5 -o apk.apk "https://tmpfiles.org/dl/wee6exZ6Eqst/tinyasr-fa-android-v1.0.1.apk"
+          page=$(curl -sSL --retry 5 "https://tmpfiles.org/dl/wee6exZ6Eqst/tinyasr-fa-android-v1.0.1.apk")
+          link=$(printf '%s' "$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+\.apk' | head -1)
+          echo "link=$link"
+          curl -sSL --retry 5 -o apk.apk "$link"
           echo "eb85b90cce91d04342243a0ff0eb7338ba723eda479808818b40d35313bdb7e8  apk.apk" | sha256sum -c -
           ls -l apk.apk
-          gh release upload v1.0.1 apk.apk#tinyasr-fa-android-v1.0.1.apk --clobber --repo ghodsidev011/tinyasr-app
+          gh release upload v1.0.1 apk.apk --clobber --repo ghodsidev011/tinyasr-app
